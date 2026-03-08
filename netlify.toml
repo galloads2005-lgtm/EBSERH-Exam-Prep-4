@@ -1,0 +1,28 @@
+# Netlify Configuration for React SPA
+
+[build]
+  command = "npm run build"
+  publish = "dist/public"
+
+# SPA Routing: Redirect all requests to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Cache control headers for assets
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "max-age=0, no-cache, no-store, must-revalidate"
+
+# Cache static assets with content hash for longer
+[[headers]]
+  for = "/_vite/*"
+  [headers.values]
+    Cache-Control = "max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "max-age=31536000, immutable"
